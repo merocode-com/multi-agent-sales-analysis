@@ -38,6 +38,8 @@ venv.bak/
 # Environment variables / secrets
 *.env
 .env.*
+# The template holds no keys, so it is shared
+!.env.example
 secrets.toml
 config.local.*
 
@@ -62,6 +64,8 @@ data/*.parquet
 data/*.json
 data/*.db
 data/*.sqlite
+# Temporary files SQLite creates beside a database
+*.db-*
 !data/.gitkeep
 
 # --- Committed datasets (intentionally version-controlled) ---
