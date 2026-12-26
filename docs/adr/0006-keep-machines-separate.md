@@ -1,6 +1,6 @@
 # 6. Keep the two machines as separate datasets
 
-- Status: Accepted
+- Status: Accepted, card ID rule changed by [0007](0007-keep-anonymous-card-ids.md)
 - Date: 2026-12-26
 - Supersedes: [0002](0002-combine-coffee-files.md)
 
