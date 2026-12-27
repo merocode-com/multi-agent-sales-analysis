@@ -16,3 +16,4 @@ Each file records one important decision: why it was needed, what was chosen and
 | [0005](0005-read-only-sqlite.md) | Give agents read-only access to a SQLite database |
 | [0006](0006-keep-machines-separate.md) | Keep the two machines as separate datasets |
 | [0007](0007-keep-anonymous-card-ids.md) | Keep the anonymous card IDs |
+| [0008](0008-separate-process-for-queries.md) | Run each query in its own process on a copy of one table |

@@ -18,11 +18,12 @@ The app will run on your own PC, with your own API keys.
 
 ## Status
 
-🚧 The data notebooks are ready. The agents and the web page are not built yet.
+🚧 The data notebooks and the database access are ready. The agents and the web
+page are not built yet.
 
 - [x] Explore the data
 - [x] Clean the data and save it to a local database
-- [ ] Read-only database access for the agents
+- [x] Read-only database access for the agents
 - [ ] Small wrapper for OpenAI and Claude
 - [ ] Planner, analyst and verifier agents
 - [ ] Web page
@@ -51,6 +52,15 @@ In Jupyter, open the `notebooks` folder and run these in order:
    not stored in Git, so run the notebook once to create it.
 
 The notebooks do not need an API key.
+
+## Tests
+
+```powershell
+.venv\Scripts\python -m unittest
+```
+
+The tests check that normal questions about the data work and that unsafe
+queries are refused. They use small throwaway databases and need no API key.
 
 ## API keys
 
@@ -94,6 +104,8 @@ notebooks again. The figures above may then change.
 
 ```
 multi-agent-sales-analysis/
+├── app/
+│   └── database.py       # Read-only access to the clean data
 ├── data/
 │   └── coffee-sales/     # Original data (index_1.csv, index_2.csv)
 ├── docs/
@@ -101,6 +113,7 @@ multi-agent-sales-analysis/
 ├── notebooks/
 │   ├── 01_explore.ipynb  # Explore the original files
 │   └── 02_clean.ipynb    # Clean the data and create data/sales.db
+├── tests/                # Automated tests
 ├── .env.example          # Template for your API keys
 ├── .gitignore
 ├── LICENSE
