@@ -1,0 +1,30 @@
+# Dependabot opens a pull request when newer versions are available.
+# The tests then run on it, and nothing changes until someone merges it.
+version: 2
+updates:
+  # Python packages: requirements.in and requirements.txt, which uv creates.
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    # Wait a week after a release, in case it is faulty or harmful.
+    # Security fixes do not wait.
+    cooldown:
+      default-days: 7
+    # Put all the updates in one pull request.
+    groups:
+      python-packages:
+        patterns: ["*"]
+
+  # The ready-made actions in .github/workflows.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]

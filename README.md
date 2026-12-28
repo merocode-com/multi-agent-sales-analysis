@@ -63,7 +63,8 @@ The tests check that normal questions about the data work and that unsafe
 queries are refused. They use small throwaway databases and need no API key.
 
 GitHub also runs the tests and both notebooks after every push to `main` and
-for every pull request.
+for every pull request. Each week, Dependabot suggests package updates as pull
+requests, so the tests check an update before anyone accepts it.
 
 ## API keys
 
@@ -108,6 +109,7 @@ notebooks again. The figures above may then change.
 ```
 multi-agent-sales-analysis/
 ├── .github/
+│   ├── dependabot.yml    # Weekly package update suggestions
 │   └── workflows/        # Automatic tests on GitHub
 ├── app/
 │   └── database.py       # Read-only access to the clean data
