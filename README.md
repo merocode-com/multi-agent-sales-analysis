@@ -62,6 +62,9 @@ The notebooks do not need an API key.
 The tests check that normal questions about the data work and that unsafe
 queries are refused. They use small throwaway databases and need no API key.
 
+GitHub also runs the tests and both notebooks after every push to `main` and
+for every pull request.
+
 ## API keys
 
 The app will read your keys from a file named `.env`, which Git ignores. When
@@ -104,6 +107,8 @@ notebooks again. The figures above may then change.
 
 ```
 multi-agent-sales-analysis/
+├── .github/
+│   └── workflows/        # Automatic tests on GitHub
 ├── app/
 │   └── database.py       # Read-only access to the clean data
 ├── data/

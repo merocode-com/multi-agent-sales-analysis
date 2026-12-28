@@ -1,0 +1,49 @@
+# Runs the tests and both notebooks on GitHub after every push to main
+# and for every pull request. It needs no API key.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# The workflow can read the code but cannot change the repository.
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Tests (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        python: ["3.12", "3.14"]  # the oldest version we support and the one we use
+    steps:
+      # The long codes fix the exact version of each action, so it cannot change unnoticed.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run the tests
+        run: python -m unittest -v
+
+  notebooks:
+    name: Notebooks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+      - name: Install the packages
+        run: python -m pip install -r requirements.txt
+      - name: Run both notebooks from top to bottom
+        run: python -m jupyter nbconvert --to notebook --execute --output-dir "$RUNNER_TEMP" notebooks/01_explore.ipynb notebooks/02_clean.ipynb
