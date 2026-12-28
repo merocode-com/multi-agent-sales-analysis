@@ -49,9 +49,6 @@ config.local.*
 profile_default/
 ipython_config.py
 
-# IPython
-.python-version
-
 # pyenv / pipenv / poetry
 Pipfile.lock
 poetry.lock

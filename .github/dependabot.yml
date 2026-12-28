@@ -2,7 +2,7 @@
 # The tests then run on it, and nothing changes until someone merges it.
 version: 2
 updates:
-  # Python packages: requirements.in and requirements.txt, which uv creates.
+  # Python packages: pyproject.toml and uv.lock.
   - package-ecosystem: uv
     directory: /
     schedule:

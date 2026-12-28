@@ -1,0 +1,21 @@
+[project]
+name = "multi-agent-sales-analysis"
+version = "0.1.0"
+description = "Ask questions about coffee sales in plain English, answered by three agents"
+readme = "README.md"
+requires-python = ">=3.12"
+# The packages for the agents and the web page will be added when they are built.
+# The database uses sqlite3, which comes with Python.
+dependencies = []
+
+[dependency-groups]
+# Only needed to run the notebooks.
+notebooks = [
+    "jupyterlab>=4.7.0,<5",
+    "matplotlib>=3.11.2,<4",
+    "pandas>=3.1.2,<4",
+]
+
+[tool.uv]
+# This is an app that runs from its folder, not a package to publish.
+package = false

@@ -30,20 +30,27 @@ page are not built yet.
 
 ## Getting started
 
-You need Git and Python 3.12 or newer. These commands are for PowerShell on Windows.
-`py -3` uses the newest Python you have installed.
+You need Git and [uv](https://docs.astral.sh/uv/getting-started/installation/), which
+installs the right Python and packages for you. These commands are for PowerShell
+on Windows. If you do not have uv yet, install it and open a new PowerShell window:
+
+```powershell
+winget install --id=astral-sh.uv -e
+```
+
+Then get the project and start Jupyter:
 
 ```powershell
 git clone https://github.com/merocode-com/multi-agent-sales-analysis.git
 cd multi-agent-sales-analysis
-py -3 -m venv .venv
-.venv\Scripts\python -m pip install -r requirements.txt
-.venv\Scripts\python -m jupyter lab
+uv run --locked --group notebooks jupyter lab
 ```
 
-`requirements.txt` lists the exact version and a checksum of every package, so
-each install gets the same files. `requirements.in` lists the packages the
-project uses directly and explains how to update them.
+`pyproject.toml` lists the packages the project uses directly and the range of
+versions it accepts. `uv.lock` holds the exact version and checksums of every
+package, so each install gets the same versions. After changing `pyproject.toml`,
+run `uv lock` and commit both files. To move to newer versions within the ranges,
+run `uv lock --upgrade`, then run the tests and both notebooks.
 
 In Jupyter, open the `notebooks` folder and run these in order:
 
@@ -56,7 +63,7 @@ The notebooks do not need an API key.
 ## Tests
 
 ```powershell
-.venv\Scripts\python -m unittest
+uv run --locked python -m unittest
 ```
 
 The tests check that normal questions about the data work and that unsafe
@@ -123,10 +130,11 @@ multi-agent-sales-analysis/
 ├── tests/                # Automated tests
 ├── .env.example          # Template for your API keys
 ├── .gitignore
+├── .python-version       # The Python version uv uses
 ├── LICENSE
 ├── README.md
-├── requirements.in       # Packages the project uses directly
-└── requirements.txt      # Exact versions of every package
+├── pyproject.toml        # Packages the project uses directly
+└── uv.lock               # Exact versions of every package
 ```
 
 The reasons behind the main choices are in the
